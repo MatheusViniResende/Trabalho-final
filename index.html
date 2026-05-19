@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanchonete ADS - Sistema de Pedidos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- LGPD Banner -->
+    <div id="lgpd-banner" class="lgpd-container">
+        <p>Utilizamos cookies para melhorar sua experiência e processar seus pedidos. Ao continuar, você concorda com nossa <a href="#">Política de Privacidade</a>.</p>
+        <button onclick="acceptLGPD()">Aceitar</button>
+    </div>
+
+    <header>
+        <div class="logo">Lanches ADS</div>
+        <nav id="main-nav" class="hidden">
+            <button onclick="showScreen('home')">Início</button>
+            <button onclick="showScreen('cart')">Carrinho (<span id="cart-count">0</span>)</button>
+            <button onclick="showScreen('profile')">Minha Conta</button>
+        </nav>
+    </header>
+
+    <main id="app">
+        <!-- Tela de Login/Cadastro -->
+        <section id="screen-login" class="screen">
+            <h2>Bem-vindo!</h2>
+            <form onsubmit="handleLogin(event)">
+                <input type="email" placeholder="E-mail" required>
+                <input type="password" placeholder="Senha" required>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">Aceito os Termos e a LGPD</label>
+                </div>
+                <button type="submit" class="btn-primary">Entrar / Cadastrar</button>
+            </form>
+        </section>
+
+        <!-- Tela de Seleção de Unidade -->
+        <section id="screen-home" class="screen hidden">
+            <h3>Selecione uma Unidade</h3>
+            <select id="unit-selector" onchange="loadMenu()">
+                <option value="">Escolha a lanchonete...</option>
+                <option value="centro">Unidade Centro (Cardápio Tradicional/Nordestino)</option>
+                <option value="shopping">Unidade Shopping (Cardápio Fast Food/Gourmet)</option>
+            </select>
+            <div id="menu-container" class="grid-container">
+                <!-- Cards de produtos injetados via JS -->
+            </div>
+        </section>
+
+        <!-- Tela de Carrinho / Checkout -->
+        <section id="screen-cart" class="screen hidden">
+            <h3>Seu Pedido</h3>
+            <div id="cart-items"></div>
+            <div class="cart-summary">
+                <p>Total: R$ <span id="cart-total">0.00</span></p>
+                <button onclick="handlePayment()" class="btn-success">Finalizar Pagamento (Externo)</button>
+            </div>
+        </section>
+
+        <!-- Tela de Perfil / Minha Conta -->
+        <section id="screen-profile" class="screen hidden">
+            <h3>Minha Conta</h3>
+            <div class="card bg-profile">
+                <h4>Dados do Cliente</h4>
+                <p style="color: var(--dark); font-size: 1rem; font-weight: normal; margin-bottom: 5px;"><strong>E-mail:</strong> <span id="user-email-display">cliente@ads.com</span></p>
+                <p style="color: var(--dark); font-size: 1rem; font-weight: normal;"><strong>Status da Conta:</strong> Ativa (Conforme LGPD)</p>
+            </div>
+            
+            <div class="card bg-profile" style="margin-top: 20px;">
+                <h4>🏆 Programa de Recompensas</h4>
+                <p>Pontos Acumulados: <span id="profile-points" style="font-size: 1.5rem; color: var(--primary);">120</span></p>
+                <small style="color: var(--text-muted);">A cada R$ 1,00 gasto, você ganha pontos para trocar por cupons!</small>
+            </div>
+        </section>
+
+        <!-- Tela de Status do Pedido -->
+        <section id="screen-status" class="screen hidden">
+            <h3>Acompanhamento</h3>
+            <div class="status-tracker">
+                <div class="status-step active">Recebido</div>
+                <div class="status-step">Preparando</div>
+                <div class="status-step">Pronto</div>
+            </div>
+            <div class="fidelidade-info">
+                <h4>Seu Pedido foi Confirmado!</h4>
+                <p>Pontos ganhos nesta compra: <span id="earned-points">0</span></p>
+                <p>Novo Saldo Total: <span id="total-points">120</span></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/mockData.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
